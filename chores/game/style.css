@@ -2,6 +2,7 @@
 
 /* 1. ページ全体の見た目を決める */
 body {
+     font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
     background-color: #fff9e6; /* やさしいクリーム色の背景にする */
     font-family: sans-serif;   /* 読みやすい一般的なフォントにする */
     text-align: center;        /* 文字やボタンをすべて真ん中寄せにする */
@@ -37,4 +38,37 @@ h2 {
 /* 5. ボタンが「ポチッと押された瞬間」の動き */
 .action-btn:active { 
     transform: scale(0.95);    /* ほんの少しだけ縮ませて、押した感触（立体感）を出す */
+}
+
+
+
+/* コップの枠組み */
+.cup-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 16px auto 8px;
+}
+
+.cup {
+    position: relative;
+    width: 90px;
+    height: 120px;
+    border: 3px solid #333;
+    border-top: none; /* コップの上側は開ける */
+    border-radius: 0 0 18px 18px;
+    background-color: rgba(255, 255, 255, 0.7);
+    overflow: hidden; /* はみ出したジュースをコップの形に収める */
+    box-sizing: border-box;
+}
+
+/* コップの中に溜まるジュース */
+.juice {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%; /* JSで0%〜100%に変化させる */
+    background-color: #ff9f1c;
+    border-top: 2px solid #ff7b00;
+    transition: height 0.25s ease-out;
 }

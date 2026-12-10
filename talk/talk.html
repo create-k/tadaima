@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>ただいま</title>
+</head>
+
+
+<body>
+    <header>
+        <h1><a href="../index.html">ただいま</a>
+        </h1>
+
+        <div id="btn-open">＝</div>
+        <div id="menu">
+            <div id="btn-close">×</div>
+            <ul>
+                <li class="item"><a href="../chores/chores.html">おてつだい</a></li>
+                <li class="item"><a href="talk.html">おしゃべり</a></li>
+                <li class="item"><a href="../diary/diary.html">おもいで日記</a></li>
+            </ul>
+        </div>
+    </header>
+
+
+    <main>
+        <div class="app">
+            <p id="step" class="step"></p>
+            <h1 id="question" class="question"></h1>
+            <div id="choices" class="choices"></div>
+            <button id="retry-btn" class="retry-btn" hidden>もう一度やる</button>
+        </div>
+
+
+          <div class="grandma">
+            <img src="../images/grandma.svg" alt="picture">
+        </div>
+        <div class="table">
+            <img src="../images/table.svg" alt="picture">
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

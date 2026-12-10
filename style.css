@@ -1,113 +1,100 @@
 @charset "utf-8";
 
+
+
+
 body {
+  font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
   background-image: url("images/room.png");
   background-size: cover;
   background-position: center;
   width: 100%;
   height: 100vh;
-}
-
-header {}
-
-.main-menu {
-  height: 0;
-  position: absolute;
-  top: 60px;
-  right: 10px;
-  width: 180px;
+  margin: 0px;
   overflow: hidden;
-  background-color: #FFF;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  transition: height .5s;
-   z-index: 3;
 }
 
-#navBtn:checked~.main-menu {
-  height: 220px;
-  border: 3px solid #000;
-
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 10px 15px;
 }
 
-#navBtn {
-  display: none;
+a,
+a:visited,
+a:hover,
+a:active {
+  color: inherit;
+  text-decoration: none;
 }
 
-label {
-  cursor: pointer;
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: block;
-  text-align: center;
-  color: #FFF;
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.open {
-  z-index: 100;
+
+/* 開閉ボタン（丸い枠＋3本線） */
+#btn-open,
+#btn-close {
+  position: fixed;
+  top: 15px;
+  right: 15px;
   width: 40px;
   height: 40px;
+  background: #FFF;
   border: 3px solid #000;
   border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 100;
 }
 
-/*humburger button*/
-
-.open::before,
-.open::after {
-  content: "";
+#btn-close {
+  z-index: 300;
 }
 
-.open span,
-.open::before,
-.open::after {
-  content: "";
-  position: absolute;
-  top: 19px;
-  left: 30%;
-  width: 40%;
-  border-bottom: 3px solid #000;
-  transition: transform .5s;
-}
-
-.open::before {
-  transform: translateY(-8px);
-}
-
-.open::after {
-  transform: translateY(8px);
-}
-
-/*close button*/
-#navBtn:checked+.open {
+/* メニュー本体（閉じているときは高さ0） */
+#menu {
   background: #FFF;
+  position: fixed;
+  top: 70px;
+  right: 15px;
+  width: 180px;
+  height: 200px;
+  z-index: 200;
+  border: 3px solid #000;
+  visibility: hidden;
+  opacity: 0;
 }
 
-#navBtn:checked+.open span {
-  transform: scaleX(0);
+#menu ul {
+  list-style: none;
+  padding: 1rem 0;
 }
 
-#navBtn:checked+.open::before {
-  transform: rotate(45deg);
-}
-
-#navBtn:checked+.open::after {
-  transform: rotate(-45deg);
-}
-
-.main-menu ul li {
+#menu li {
   text-align: center;
+  padding: 1rem 0;
+  opacity: 0;
 }
 
-.main-menu ul li a {
+#menu a {
+  color: #666;
+  text-decoration: none;
+  transition: color .5s;
+}
+
+#menu a:hover {
   color: #000;
-  display: block;
-  padding: 10px 20px;
 }
 
-.main-menu ul li a:hover {
-  background: #ff8c00;
-}
 
 
 /* 1. 全体を包む大元の箱を「基準の場所」にする */
@@ -124,8 +111,10 @@ main {
 main div {
   position: absolute;
   /* 重ね合わせの基本設定 */
-  top: 50%;   /* 画面の縦の中央 */
-  left: 50%;  /* 画面の横の中央 */
+  top: 50%;
+  /* 画面の縦の中央 */
+  left: 50%;
+  /* 画面の横の中央 */
   /* 要素自体の中心を基準点にする ＋ 中央からのズレ（px）をここで調整できます */
   transform: translate(-50%, -50%);
 
@@ -138,16 +127,88 @@ main img {
 }
 
 
+.light :hover {
+  filter: drop-shadow(0 0 12px rgba(255, 220, 120, 0.9));
+}
+
+.cat {
+  width: 80px;
+  z-index: 5;
+  transform: translate(calc(-50% + 400% ), calc(-50% - 100% ));
+}
+
+.door1{
+  width: 500px;
+
+  z-index: 6;
+  transform: translate(calc(-50% - 143% ), calc(-50% - 58% ));
+}
+
+
+.door2{
+  width: 500px;
+  /* おばあちゃんの大きさ */
+  z-index: 6;
+  transform: translate(calc(-50% + 142% ), calc(-50% - 58% ));
+}
+
+
+.door3{
+  width: 500px;
+  /* おばあちゃんの大きさ */
+  z-index: 7;
+  transform: translate(calc(-50% - 143% ), calc(-50% - 57.5% ));
+  transition: transform 1.0s ease;
+  cursor: pointer;
+}
+
+.door3.is-close {
+  transform: translate(calc(-50% - 50% ), calc(-50% - 57.5% ));
+}
+
+.door4{
+  width: 500px;
+  /* おばあちゃんの大きさ */
+  z-index: 7;
+  transform: translate(calc(-50% + 142% ), calc(-50% - 57.5% ));
+  transition: transform 1.0s ease;
+  cursor: pointer;
+}
+
+.door4.is-close {
+  transform: translate(calc(-50% + 49% ), calc(-50% - 57.5% ));
+}
+
+
+
 .grandma {
   width: 300px;
   /* おばあちゃんの大きさ */
-  z-index: 1;
+  z-index: 9;
   transform: translate(calc(-50% + 5%), calc(-50% - 20%));
 }
 
 .table {
-  width: 1920px;
-  z-index: 2;
-  /* 奥 */
-  transform: translate(calc(-50% ), calc(-50% - 5%));
+  width: 500px;
+  z-index: 10;
+  transform: translate(calc(-50%), calc(-50% - -61%));
+}
+
+
+.mikan {
+  width: 70px;
+  z-index: 11;
+  transform: translate(calc(-50% + 250%), calc(-50% + 200%));
+}
+
+.tea {
+  width: 60px;
+  z-index: 11;
+  transform: translate(calc(-50% - 270%), calc(-50% + 80%));
+}
+
+.book {
+  width: 200px;
+  z-index: 11;
+  transform: translate(calc(-50% - 270%), calc(-50% + 80%));
 }

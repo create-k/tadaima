@@ -1,0 +1,228 @@
+@charset "utf-8";
+
+
+
+
+body {
+    font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
+    background-image: url("../images/room.png");
+    background-size: 180% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0px;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    padding: 10px 15px;
+}
+
+a,
+a:visited,
+a:hover,
+a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* 開閉ボタン（丸い枠＋3本線） */
+#btn-open,
+#btn-close {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background: #FFF;
+    border: 3px solid #000;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 100;
+}
+
+#btn-close {
+    z-index: 300;
+}
+
+/* メニュー本体（閉じているときは高さ0） */
+#menu {
+    background: #FFF;
+    position: fixed;
+    top: 70px;
+    right: 15px;
+    width: 180px;
+    height: 200px;
+    z-index: 200;
+    border: 3px solid #000;
+    visibility: hidden;
+    opacity: 0;
+}
+
+#menu ul {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+#menu li {
+    text-align: center;
+    padding: 1rem 0;
+    opacity: 0;
+}
+
+#menu a {
+    color: #666;
+    text-decoration: none;
+    transition: color .5s;
+}
+
+#menu a:hover {
+    color: #000;
+}
+
+
+
+/* 1. 全体を包む大元の箱を「基準の場所」にする */
+main {
+    position: relative;
+    /* 子要素の位置合わせの基準になります */
+    width: 100%;
+    height: 100vh;
+    /* 画面全体の高さに設定（必要に応じて調整） */
+    overflow: hidden;
+}
+
+/* 2. すべての画像パーツを「自由に重ねられる状態」にする */
+main div {
+    position: absolute;
+    /* 重ね合わせの基本設定 */
+    top: 50%;
+    /* 画面の縦の中央 */
+    left: 50%;
+    /* 画面の横の中央 */
+    /* 要素自体の中心を基準点にする ＋ 中央からのズレ（px）をここで調整できます */
+    transform: translate(-50%, -50%);
+
+}
+
+main img {
+    width: 100%;
+    /* 親divの幅に合わせる */
+    height: auto;
+}
+
+
+
+.grandma {
+    width: calc(300px * 1.7);
+    /* おばあちゃんの大きさ */
+    z-index: 9;
+    transform: translate(calc(-50% + 5%), calc(-50% - 20%));
+}
+
+.table {
+    width: calc(500px * 1.7);
+    z-index: 10;
+    transform: translate(calc(-50%), calc(-50% - -61%));
+}
+
+
+/* 診断関係 */
+
+.app {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+    z-index: 11;
+        margin-top: 50px;
+}
+
+.step {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #777;
+
+}
+
+.question {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 60px;
+    padding: 16px 22px;
+    font-size: 20px;
+    line-height: 1.5;
+    background-color: #fffdf7;
+    color: #333;
+    border: 3px solid #333;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* 吹き出しのしっぽ（おばあちゃん側に向ける例：下向き） */
+.question::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 36px;
+    border-width: 0 12px 14px 12px;
+    border-style: solid;
+    border-color: transparent transparent #333 transparent;
+}
+
+.question::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 39px;
+    border-width: 0 9px 11px 9px;
+    border-style: solid;
+    border-color: transparent transparent #fffdf7 transparent;
+    z-index: 1;
+}
+
+.choices {
+    position: static;
+    transform: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.choice-btn,
+.retry-btn {
+    padding: 14px 18px;
+    font-size: 16px;
+    font-family: inherit;
+    border: none;
+    border-radius: 12px;
+    background-color: #ff8c00;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.choice-btn:active,
+.retry-btn:active {
+    transform: scale(0.97);
+}
+
+.retry-btn {
+    margin-top: 24px;
+    background-color: #666;
+}

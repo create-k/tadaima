@@ -12,19 +12,20 @@
 <body>
 
     <header>
-        <a href="../index.html">ただいま</a>
+        <h1>
+            <a href="../index.html">ただいま</a>
+        </h1>
+
+        <div id="btn-open">＝</div>
+        <div id="menu">
+            <div id="btn-close">×</div>
+            <ul>
+                <li class="item"><a href="chores/chores.html">おてつだい</a></li>
+                <li class="item"><a href="../talk/talk.html">おしゃべり</a></li>
+                <li class="item"><a href="../diary/diary.html">おもいで日記</a></li>
+            </ul>
+        </div>
     </header>
-
-    <input type="checkbox" id="navBtn">
-    <label for="navBtn" class="open"><span></span></label>
-
-    <nav class="main-menu">
-        <ul>
-            <li><a href="chores.html">おてつだい</a></li>
-            <li><a href="../talk.html">おしゃべり</a></li>
-            <li><a href="../diary.html">ばあちゃん日記</a></li>
-        </ul>
-    </nav>
 
     <main>
         <div class="btn-container">
@@ -42,25 +43,28 @@
         <!-- ポップアップ（モーダル）の本体 -->
         <dialog id="gameModal1">
             <div class="modal-content">
-                <iframe src="game/game1.html" ></iframe>
                 <!-- 閉じるボタン -->
-                <button id="closeBtn1" class="close_btn">閉じる</button>
+                <button id="closeBtn1" class="close_btn">×</button>
+                <iframe src="game/game1.html"></iframe>
+
             </div>
         </dialog>
 
         <dialog id="gameModal2">
             <div class="modal-content">
-                <iframe src="game/game1.html" ></iframe>
                 <!-- 閉じるボタン -->
-                <button id="closeBtn2" class="close_btn">閉じる</button>
+                <button id="closeBtn2" class="close_btn">×</button>
+                <iframe src="game/game1.html"></iframe>
+
             </div>
         </dialog>
 
         <dialog id="gameModal3">
             <div class="modal-content">
-                <iframe src="game/game1.html" ></iframe>
                 <!-- 閉じるボタン -->
-                <button id="closeBtn3" class="close_btn">閉じる</button>
+                <button id="closeBtn3" class="close_btn">×</button>
+                <iframe src="game/game1.html"></iframe>
+
             </div>
         </dialog>
     </main>
