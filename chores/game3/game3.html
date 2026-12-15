@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>おてつだい</title>
+</head>
+
+
+
+<body>
+
+   <h2>肩たたき</h2>
+    <p>おばあちゃんの肩をトントンしてあげよう！</p>
+
+    <!-- セリフ表示エリア -->
+    <div class="grand-speech" id="grandSpeech" role="status" aria-live="polite"></div>
+
+    <!-- 中央に配置するおばあちゃんの後ろ姿と叩く手 -->
+    <div class="grand-stage">
+        <button type="button" class="grand-btn" id="grandBtn" aria-label="おばあちゃんの肩をたたく">
+            <img id="grandBackImg" class="grand-img grand-back" src="../../images/grand.svg" alt="おばあちゃんの後ろ姿">
+            <img id="grandHandImg" class="grand-hand" src="../../images/hand.svg" alt="" aria-hidden="true">
+        </button>
+    </div>
+
+    <!-- 横グラフ＋右端に数字 -->
+    <div class="meter-row">
+        <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <span class="meter-count" id="score">0</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

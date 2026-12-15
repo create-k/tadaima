@@ -19,6 +19,8 @@ header {
     justify-content: space-between;
     height: 50px;
     padding: 10px 15px;
+    position: relative;
+    z-index: 100;
 }
 
 a,
@@ -39,61 +41,95 @@ ul {
 /* 開閉ボタン（丸い枠＋3本線） */
 #btn-open,
 #btn-close {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    width: 40px;
-    height: 40px;
-    background: #FFF;
-    border: 3px solid #000;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    z-index: 100;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  background: #FFF;
+  border: 3px solid #000;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 24px;
 }
 
-#btn-close {
-    z-index: 300;
-}
 
 /* メニュー本体（閉じているときは高さ0） */
 #menu {
-    background: #FFF;
-    position: fixed;
-    top: 70px;
-    right: 15px;
-    width: 180px;
-    height: 200px;
-    z-index: 200;
-    border: 3px solid #000;
-    visibility: hidden;
-    opacity: 0;
+  background: #FFF;
+  position: fixed;
+  top: 70px;
+  right: 15px;
+  width: 180px;
+  height: 200px;
+  border: 3px solid #000;
+  visibility: hidden;
+  opacity: 0;
 }
 
 #menu ul {
-    list-style: none;
-    padding: 1rem 0;
+  list-style: none;
+  padding: 1rem 0;
 }
 
 #menu li {
-    text-align: center;
-    padding: 1rem 0;
-    opacity: 0;
+  text-align: center;
+  padding: 1rem 0;
+  opacity: 0;
 }
+
 
 #menu a {
-    color: #666;
-    text-decoration: none;
-    transition: color .5s;
+  position: relative;
+  display: inline-block;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
+/* 文字の下のオレンジのアンダーライン */
+#menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #ff8c00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* 左側に配置し、尖った先が右（文字側）を向く三角形 */
+#menu a::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid #ff8c00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* ホバー時：文字色を黒にし、下線と三角形の不透明度を上げる */
 #menu a:hover {
-    color: #000;
+  color: #000;
+  text-shadow: none;
 }
 
+#menu a:hover::after,
+#menu a:hover::before {
+  opacity: 1;
+}
 
 
 /* 1. 全体を包む大元の箱を「基準の場所」にする */
@@ -103,7 +139,8 @@ main {
     width: 100%;
     height: 100vh;
     /* 画面全体の高さに設定（必要に応じて調整） */
-    overflow: hidden;
+     overflow: visible;
+    
 }
 
 /* 2. すべての画像パーツを「自由に重ねられる状態」にする */
@@ -148,7 +185,7 @@ main img {
     max-width: 1000px;
     text-align: center;
     z-index: 11;
-        margin-top: 50px;
+    margin-top: 50px;
 }
 
 .step {
@@ -165,11 +202,17 @@ main img {
     padding: 16px 22px;
     font-size: 20px;
     line-height: 1.5;
+    white-space: pre-line; /* \n での改行を反映 */
     background-color: #fffdf7;
     color: #333;
-    border: 3px solid #333;
+    border: 3px solid #e6dcd0;
     border-radius: 20px;
     box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+
+.question.is-fading {
+    opacity: 0;
 }
 
 /* 吹き出しのしっぽ（おばあちゃん側に向ける例：下向き） */
@@ -180,7 +223,7 @@ main img {
     left: 36px;
     border-width: 0 12px 14px 12px;
     border-style: solid;
-    border-color: transparent transparent #333 transparent;
+    border-color: transparent transparent #e6dcd0 transparent;
 }
 
 .question::before {

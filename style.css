@@ -20,6 +20,8 @@ header {
   justify-content: space-between;
   height: 50px;
   padding: 10px 15px;
+  position: relative;
+  z-index: 100;
 }
 
 a,
@@ -53,12 +55,9 @@ ul {
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  z-index: 100;
+  font-size: 24px;
 }
 
-#btn-close {
-  z-index: 300;
-}
 
 /* メニュー本体（閉じているときは高さ0） */
 #menu {
@@ -68,7 +67,6 @@ ul {
   right: 15px;
   width: 180px;
   height: 200px;
-  z-index: 200;
   border: 3px solid #000;
   visibility: hidden;
   opacity: 0;
@@ -85,16 +83,54 @@ ul {
   opacity: 0;
 }
 
+
 #menu a {
+  position: relative;
+  display: inline-block;
   color: #666;
   text-decoration: none;
-  transition: color .5s;
+  transition: color 0.3s ease;
 }
 
+/* 文字の下のオレンジのアンダーライン */
+#menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #ff8c00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* 左側に配置し、尖った先が右（文字側）を向く三角形 */
+#menu a::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid #ff8c00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* ホバー時：文字色を黒にし、下線と三角形の不透明度を上げる */
 #menu a:hover {
   color: #000;
+  text-shadow: none;
 }
 
+#menu a:hover::after,
+#menu a:hover::before {
+  opacity: 1;
+}
 
 
 /* 1. 全体を包む大元の箱を「基準の場所」にする */
@@ -104,7 +140,7 @@ main {
   width: 100%;
   height: 100vh;
   /* 画面全体の高さに設定（必要に応じて調整） */
-  overflow: hidden;
+  overflow: visible; /* 上や外へはみ出したパーツを切らない */
 }
 
 /* 2. すべての画像パーツを「自由に重ねられる状態」にする */
@@ -119,6 +155,63 @@ main div {
   transform: translate(-50%, -50%);
 
 }
+
+
+
+
+/* ▼ 吹き出し（おばあちゃんの横あたりに配置） */
+.speech-bubble {
+ position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-block;
+  background-color: #fffdf9;
+  border: 3px solid #e6dcd0;
+  border-radius: 24px;
+  padding: 40px 60px; /* 少し大きめの余白 */
+  font-size: 2.8rem; /* 少し大きめの文字 */
+  color: #4a3f35;
+  box-shadow: 0 4px 12px rgba(74, 63, 53, 0.06);
+  z-index: 20;
+
+  /* 最初は少し下・透明にしておく */
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 280px));
+  pointer-events: none;
+  transition: opacity 1.0s ease, transform 1.0s ease;
+}
+
+/* 下側の三角（しっぽ・枠線） */
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-width: 18px 15px 0 15px;
+  border-color: #e6dcd0 transparent transparent transparent;
+}
+
+/* 下側の三角（しっぽ・中身） */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-width: 17px 14px 0 14px;
+  border-color: #fffdf9 transparent transparent transparent;
+}
+
+/* 表示中の状態（ふわっと少し上に浮かびながら見える） */
+.speech-bubble.is-shown {
+  opacity: 1;
+  transform: translate(-50%, calc(-50% - 290px));
+}
+
+
 
 main img {
   width: 100%;
@@ -212,3 +305,7 @@ main img {
   z-index: 11;
   transform: translate(calc(-50% - 270%), calc(-50% + 80%));
 }
+
+
+
+

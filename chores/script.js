@@ -58,6 +58,32 @@ const menuClose = () => {
 close.addEventListener('click', menuClose);
 
 
+// ホームページからクリックされたときの読み込み
+const modalMap = {
+  '#modal1': 'gameModal1',
+  '#modal2': 'gameModal2',
+  '#modal3': 'gameModal3'
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const targetModalId = modalMap[window.location.hash];
+  if (!targetModalId) return;
+
+  const dialog = document.getElementById(targetModalId);
+  if (dialog && typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  }
+});
+
+
+
+
+
+
+
+
+
+
 
 // --- 1つ目のポップアップの制御 ---
 // 1. HTMLの中から「開くボタン」「閉じるボタン」「ポップアップ」の部品を探して、それぞれ名前（変数）をつける
@@ -103,3 +129,5 @@ openBtn3.addEventListener('click', (e) => {
 closeBtn3.addEventListener('click', () => {
   gameModal3.close();
 });
+
+

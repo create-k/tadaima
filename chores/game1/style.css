@@ -1,0 +1,136 @@
+@charset "utf-8";
+
+/* 1. ページ全体の見た目を決める */
+body {
+     font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
+    background-color: #fff9e6; /* やさしいクリーム色の背景にする */
+    font-family: sans-serif;   /* 読みやすい一般的なフォントにする */
+    text-align: center;        /* 文字やボタンをすべて真ん中寄せにする */
+    padding: 20px;             /* 周りに少し余白をあける */
+    margin: 0;
+}
+
+body {
+    font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
+    background-color: #fff9e6;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 {
+    margin: 0 0 8px;
+    color: #333;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+/* 横グラフと右端の数字 */
+.meter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(90%, 420px);
+    margin: 8px auto 24px;
+}
+
+.meter-track {
+    flex: 1;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 3px solid #333;
+    border-radius: 999px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.meter-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #ff8c00;
+    border-radius: 999px;
+    transition: width 0.25s ease-out;
+}
+
+.meter-count {
+    min-width: 44px;
+    text-align: right;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff6f61;
+}
+
+/* モーダル中央のエリア */
+.mikan-stage {
+    flex: 1;
+    width: 100%;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mikan-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mikan-btn:active .mikan-img:not(.is-fading):not(.is-dropping) {
+    transform: scale(0.94);
+}
+
+.mikan-img {
+    width: auto;
+    max-width: 45vw;
+    height: auto;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.45s ease, transform 0.15s ease;
+}
+
+/* クラスが正しく付いているか確認しつつ、X（横）・Y（縦）を動かす */
+.mikan-img.mikan-1 { transform: translate(0px, 0px); }
+.mikan-img.mikan-2 { transform: translate(-22px, 0px); }
+.mikan-img.mikan-3 { transform: translate(-5px, 0px); }
+.mikan-img.mikan-4 { transform: translate(-10px, 5px); }
+.mikan-img.mikan-5 { transform: translate(-15px, 5px); }
+
+/* mikan4.svg 後のフェードアウト */
+.mikan-img.is-fading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 上から落ちてくるアニメーション */
+.mikan-img.is-dropping {
+    animation: dropFromTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dropFromTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-220px);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

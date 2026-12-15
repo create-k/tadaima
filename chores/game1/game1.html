@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>おてつだい</title>
+</head>
+
+
+
+<body>
+
+   <h2>みかんの皮むき</h2>
+    <p>おばあちゃんの大好物みかん！<br>クリックして皮をむいてあげよう！
+    </p>
+
+    
+
+    <!-- モーダル中央に配置するみかん -->
+    <div class="mikan-stage">
+        <button type="button" class="mikan-btn" id="mikanBtn" aria-label="みかんをクリックして数を増やす">
+            <img id="mikanImg" class="mikan-img" src="../../images/mikan.svg" alt="みかん">
+        </button>
+    </div>
+
+
+    <!-- 横グラフ＋右端に数字 -->
+    <div class="meter-row">
+        <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <span class="meter-count" id="score">0</span>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -84,8 +84,8 @@ if (door4) {
 // リンク先
 const pageLinks = [
   { selector: '.book', url: 'diary/diary.html' },
-  { selector: '.tea', url: '' },
-  { selector: '.mikan', url: 'chores/game/game1.html' }
+  { selector: '.tea', url: 'chores/chores.html#modal2' },
+  { selector: '.mikan', url: 'chores/chores.html#modal1' }
 ];
 
 pageLinks.forEach(({ selector, url }) => {
@@ -96,4 +96,22 @@ pageLinks.forEach(({ selector, url }) => {
   el.addEventListener('click', () => {
     window.location.href = url;
   });
+});
+
+
+window.addEventListener("load", () => {
+  const bubble = document.getElementById("welcome-bubble");
+  if (!bubble) return;
+
+  const showDelay = 1000; // ページ読み込みから表示するまでの待ち時間（1.6秒）
+  const visibleDuration = 4000; // 表示されてから消え始めるまでの時間（4秒）
+
+  setTimeout(() => {
+    bubble.classList.add("is-shown");
+
+    // 表示されたあと、指定した時間が経ったら消す
+    setTimeout(() => {
+      bubble.classList.remove("is-shown");
+    }, visibleDuration);
+  }, showDelay);
 });

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>おてつだい</title>
+</head>
+
+
+
+<body>
+
+   <h2>お茶入れ</h2>
+    <p>長押ししてお茶を入れよう！</p>
+
+    <!-- 中央に配置するお茶コップ -->
+    <div class="tea-stage">
+        <button type="button" class="tea-btn" id="teaBtn" aria-label="長押ししてお茶を注ぐ">
+            <img id="teaImg" class="tea-img tea-0" src="../../images/tea0.svg" alt="お茶のコップ">
+        </button>
+    </div>
+
+    <!-- 横グラフ＋右端に数字（満杯になった回数） -->
+    <div class="meter-row">
+        <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <span class="meter-count" id="score">0</span>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
