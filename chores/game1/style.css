@@ -1,14 +1,6 @@
 @charset "utf-8";
 
-/* 1. ページ全体の見た目を決める */
-body {
-     font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
-    background-color: #fff9e6; /* やさしいクリーム色の背景にする */
-    font-family: sans-serif;   /* 読みやすい一般的なフォントにする */
-    text-align: center;        /* 文字やボタンをすべて真ん中寄せにする */
-    padding: 20px;             /* 周りに少し余白をあける */
-    margin: 0;
-}
+
 
 body {
     font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", Meiryo, sans-serif;
