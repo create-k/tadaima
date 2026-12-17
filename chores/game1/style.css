@@ -86,8 +86,7 @@ p {
 }
 
 .mikan-img {
-    width: auto;
-    max-width: 45vw;
+    width: 180px;
     height: auto;
     display: block;
     opacity: 1;

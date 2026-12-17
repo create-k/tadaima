@@ -231,45 +231,45 @@ main img {
 }
 
 .door1{
-  width: 500px;
+  width: 430px;
 
   z-index: 6;
-  transform: translate(calc(-50% - 143% ), calc(-50% - 58% ));
+  transform: translate(calc(-50% - 143% ), calc(-50% - 59.2% ));
 }
 
 
 .door2{
-  width: 500px;
+  width: 430px;
   /* おばあちゃんの大きさ */
   z-index: 6;
-  transform: translate(calc(-50% + 142% ), calc(-50% - 58% ));
+  transform: translate(calc(-50% + 142% ), calc(-50% - 59.2% ));
 }
 
 
 .door3{
-  width: 500px;
+  width: 430px;
   /* おばあちゃんの大きさ */
   z-index: 7;
-  transform: translate(calc(-50% - 143% ), calc(-50% - 57.5% ));
+  transform: translate(calc(-50% - 143% ), calc(-50% - 58.6% ));
   transition: transform 1.0s ease;
   cursor: pointer;
 }
 
 .door3.is-close {
-  transform: translate(calc(-50% - 50% ), calc(-50% - 57.5% ));
+  transform: translate(calc(-50% - 50% ), calc(-50% - 58.6% ));
 }
 
 .door4{
-  width: 500px;
+  width: 430px;
   /* おばあちゃんの大きさ */
   z-index: 7;
-  transform: translate(calc(-50% + 142% ), calc(-50% - 57.5% ));
+  transform: translate(calc(-50% + 142% ), calc(-50% - 58.6% ));
   transition: transform 1.0s ease;
   cursor: pointer;
 }
 
 .door4.is-close {
-  transform: translate(calc(-50% + 49% ), calc(-50% - 57.5% ));
+  transform: translate(calc(-50% + 49% ), calc(-50% - 58.6% ));
 }
 
 
@@ -304,6 +304,21 @@ main img {
   width: 200px;
   z-index: 11;
   transform: translate(calc(-50% - 270%), calc(-50% + 80%));
+}
+
+
+.hanten {
+  width: 250px;
+  z-index: 11;
+  transform: translate(calc(-50% + 200%), calc(-50% + 50%));
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.hanten.is-wearing {
+  opacity: 0;
+  pointer-events: none;
 }
 
 

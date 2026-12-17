@@ -115,3 +115,35 @@ window.addEventListener("load", () => {
     }, visibleDuration);
   }, showDelay);
 });
+
+
+
+
+// 半纏
+const hantenEl = document.querySelector('.hanten');
+const grandmaImg = document.getElementById('grandma-img');
+
+const HANTEN_WEAR_DURATION = 3000; // 半纏を着ている時間（ミリ秒：3000 = 3秒）
+const GRANDMA_DEFAULT_SRC = 'images/grandma.svg';
+const GRANDMA_HANTEN_SRC = 'images/grandma_hanten.svg';
+
+let hantenTimerId = null;
+
+if (hantenEl && grandmaImg) {
+  hantenEl.addEventListener('click', () => {
+    if (hantenTimerId !== null) {
+      clearTimeout(hantenTimerId);
+    }
+
+    // 半纏を消して、おばあちゃんを半纏姿に変更
+    hantenEl.classList.add('is-wearing');
+    grandmaImg.src = GRANDMA_HANTEN_SRC;
+
+    // 一定時間後に元の状態へ戻す
+    hantenTimerId = setTimeout(() => {
+      grandmaImg.src = GRANDMA_DEFAULT_SRC;
+      hantenEl.classList.remove('is-wearing');
+      hantenTimerId = null;
+    }, HANTEN_WEAR_DURATION);
+  });
+}
